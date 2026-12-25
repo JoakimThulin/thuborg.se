@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iSpindel – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>iSpindel</h1>
+      <p class="recipe-meta">Teknik</p>
+
+      <section>
+        <h2>Firmware</h2>
+        <p>
+          Firmware på iSpindel uppdateras enklast via USB. Kontrollera först om ny firmware finns tillgänglig på <a href="https://github.com/universam1/iSpindel/releases" target="_blank" rel="noopener noreferrer">denna sida</a>. Ladda hem filen firmware.bin.
+        </p>
+        <figure class="recipe-image">
+          <img src="../bilder/ispindel_a_1.png" alt="Nedladdning av firmware.bin från iSpindel-releaser">
+        </figure>
+      </section>
+
+      <section>
+        <h2>Flasha via spindeln</h2>
+        <p>
+          Slå på spindeln och tryck i snabb takt 3-4 gånger på resetknappen, vilket får en blå LED att börja lysa på spindeln. Spindeln har nu startat sin egen lilla WiFI-access point.
+        </p>
+        <p>
+          Anslut via WiFi till anslutningspunkten iSpindel, Windows bör nu automatiskt öppna dess webbserver, om inte gå dit själv via 192.168.4.1.
+        </p>
+        <p>
+          Väl inne, navigera till Maintenance och sedan välj in den firmware du nyss laddat ner, starta sedan uppdatering av spindeln.
+        </p>
+      </section>
+
+      <section>
+        <h2>Flasha via flasher</h2>
+        <p>
+          Hämta ESP8266-flasher för att skicka firmware till spindeln från <a href="https://github.com/nodemcu/nodemcu-flasher/raw/master/Win32/Release" target="_blank" rel="noopener noreferrer">denna sida</a>. Lägg exefilen på lämpligt ställe.
+        </p>
+        <figure class="recipe-image">
+          <img src="../bilder/ispindel_a_6.png" alt="ESP8266-flasher exekverbar fil">
+        </figure>
+        <p>
+          Anslut datorn till spindeln med USB, slå på spindeln och starta flashern. Peka ut din nya firmware enligt bilden nedan:
+        </p>
+        <figure class="recipe-image">
+          <img src="../bilder/ispindel_a_2.png" alt="Inställning av firmware-fil i ESP8266-flasher">
+        </figure>
+        <p>
+          Gå till fliken Operation och tryck på Flash.
+        </p>
+        <figure class="recipe-image">
+          <img src="../bilder/ispindel_a_5.png" alt="Fliken Operation i ESP8266-flasher under flashning">
+        </figure>
+        <p>
+          När flashningen är klar plockas USB-kabel bort och trycks resetknappen på spindeln innan den stängs av.
+        </p>
+      </section>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2020-01-01</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>

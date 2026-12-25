@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TiltPi – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>TiltPi</h1>
+      <p class="recipe-meta">Teknik</p>
+
+      <p>
+        Att iordningsställa en TiltPi är en enkel och rättfram process. Inled med att följa <a href="https://tilthydrometer.com/blogs/news/introducing-tilt-pi-an-sd-card-image-download-for-your-raspberry-pi-3-or-zero-w" target="_blank" rel="noopener noreferrer">instruktionerna hos Tilt Hydrometer</a>. Komplettera med att skapa en tom fil i boot-volymen med filnamnet &#8221;SSH&#8221;, logga in i denna med pi/tilt. Den här processen utgår från en färdig skivavbildning, skulle du vilja bygga din TiltPi från grunden, så finns det även en <a href="https://tilthydrometer.com/blogs/news/install-tilt-pi-on-raspbian-buster-compatible-with-all-rpi-models-including-rpi-4" target="_blank" rel="noopener noreferrer">guide för detta</a>.
+      </p>
+      <p>
+        När väl TiltPi-servern är igång, kan du ställa in den i sitt webbgränssnitt på <code>http://192.168.50.xxx:1880/ui</code>. Gå till systemsidan och ändra till Celsius och Europe/Stockholm, tryck sedan Restart för att den nya tidsinställningen skall lagras i din TiltPi. När sedan TiltPi är omstartad kan det vara en idé att uppdatera hela Busterinstallationen med <code>sudo apt update &amp;&amp; sudo apt upgrade -y</code>.
+      </p>
+      <p>
+        Koppla sedan TiltPi till ditt Brewfather-konto enligt <a href="https://docs.brewfather.app/integrations/tilt-hydrometer" target="_blank" rel="noopener noreferrer">instruktionerna hos Brewfather</a>.
+      </p>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2021-06-28</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>
