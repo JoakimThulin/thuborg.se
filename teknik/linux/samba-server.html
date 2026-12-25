@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Samba Server – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>Samba Server</h1>
+      <p class="recipe-meta">Teknik &bull; Linux med Raspberry Pi</p>
+
+      <section>
+        <h2>I din linuxapparat</h2>
+        <pre><code>sudo apt install samba
+<del>chmod 1777 /media/usb</del></code></pre>
+        <p>
+          Svara Ja på frågan om att ändra smb.conf till att använda WINS-inställningar från DHCP.
+        </p>
+        <pre><code><s>sudo groupadd sambashare</s>
+sudo useradd -M -s /sbin/nologin joakim
+sudo passwd joakim
+sudo smbpasswd -a joakim
+sudo smbpasswd -e joakim
+sudo usermod -aG sambashare joakim</code></pre>
+        <p>
+          Upprepa ovanstående för alla de användare som skall ha tillträde.
+        </p>
+        <p>
+          Sök upp det inlägg som beskriver hur man monterar en NTFS-disk permanent i Linux.
+        </p>
+        <p>
+          <code>sudo chgrp -R sambashare /media/usb</code> (den här tar en stund)<br>
+          <code>sudo chmod 2770 /media/usb</code>
+        </p>
+        <p>
+          Ändra default smb.conf så att följande rader finns i global-sektionen och lägg till sektionerna för NAS och filhistorik i slutet av filen.
+        </p>
+        <p>
+          <code>sudo nano /etc/samba/smb.conf</code>
+        </p>
+        <pre><code>[global]
+workgroup = HUMLAN
+<s>server min protocol = SMB2
+client min protocol = SMB2
+client max protocol = SMB3</s>
+<s>server role = standalone server
+passdb backend = tdbsam
+obey pam restrictions = yes
+unix password sync = yes
+pam password change = yes
+security = user
+map to guest = bad user
+
+</s>[NAS]
+Comment = NAS
+Path = /media/usb/docs
+Browseable = yes
+Writeable = Yes
+read only = no
+guest ok = no
+force create mode = 0660
+force directory mode = 2770
+force group = sambashare
+
+[filhistorik]
+Comment = Windows 11 Filhistorik
+Path = /media/usb/filhistorik
+Browseable = yes
+Writeable = Yes
+read only = no
+guest ok = no
+force create mode = 0660
+force directory mode = 2770
+force group = sambashare</code></pre>
+        <p>
+          Starta om Samba så att ändringarna i config slår igenom:<br>
+          <code>sudo service smbd restart</code>
+        </p>
+      </section>
+
+      <section>
+        <h2>I din windowsapparat</h2>
+        <p>
+          Koppla sedan upp platserna i Windows med Anslut nätverksenhet i Utforskaren. Ange <code>//192.168.1.105/nas</code> som mapp, kryssa i både återanslutning och andra autentiseringsuppgifter (det sistnämnda är de uppgifter du angett ovan här).
+        </p>
+
+        <figure class="recipe-image">
+          <img src="../bilder/windows_connect_nas.png" alt="Anslut nätverksenhet i Windows mot Samba NAS-utdelning">
+        </figure>
+
+        <p>
+          Gå till Filhistorik i Kontrollpanelen, Lägg till enheter och ange <code>//192.168.1.105/filhistorik</code> som plats.
+        </p>
+
+        <figure class="recipe-image">
+          <img src="../bilder/windows_backup_nas.png" alt="Konfiguration av Filhistorik i Windows mot Samba-utdelning">
+        </figure>
+
+        <p>
+          Testa med:
+        </p>
+        <pre><code>smbclient -U sambaman //192.168.1.105/nas
+testparm -s</code></pre>
+
+        <ul>
+          <li><a href="https://wiki.samba.org/index.php/Setting_up_Samba_as_a_Standalone_Server" target="_blank" rel="noopener noreferrer">https://wiki.samba.org/index.php/Setting_up_Samba_as_a_Standalone_Server</a></li>
+          <li><del><a href="https://www.raspberrypi.org/magpi/samba-file-server/" target="_blank" rel="noopener noreferrer">https://www.raspberrypi.org/magpi/samba-file-server/</a></del></li>
+        </ul>
+      </section>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2019-06-12</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>

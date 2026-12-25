@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFS Server – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>NFS Server</h1>
+      <p class="recipe-meta">Teknik &bull; Linux med Raspberry Pi</p>
+
+      <p>
+        Den här funkar utmärkt på en RPi med en redan kopplad disk mot anslutningspunkten <code>/media/usb</code>. Om man ansluter denna server till en windowsmaskin så kommer skandinaviska tecken inte att funka, vilket gör den ganska oanvändbar, tyvärr.
+      </p>
+      <p>
+        Installera servern med: <code>sudo apt install nfs-kernel-server -y</code>.
+      </p>
+      <p>
+        Piffa till rättigheterna på disken med följande, vilket kommer att ta en bra stund att slutföra:
+      </p>
+      <pre><code>sudo chown -R pi:pi /media/usb
+sudo find /media/usb/ -type d -exec chmod 755 {} \;
+sudo find /media/usb/ -type f -exec chmod 644 {} \;</code></pre>
+      <p>
+        Redigera exports och peka ut de IP-adresser som har tillträde till servern:
+      </p>
+      <pre><code>sudo nano /etc/exports
+/media/usb 192.168.1.112(rw,all_squash,insecure,async,no_subtree_check,anonuid=1000,anongid=1000)
+/media/usb 192.168.1.113(rw,all_squash,insecure,async,no_subtree_check,anonuid=1000,anongid=1000)
+/media/usb 192.168.1.136(rw,all_squash,insecure,async,no_subtree_check,anonuid=1000,anongid=1000)
+/media/usb 192.168.1.137(rw,all_squash,insecure,async,no_subtree_check,anonuid=1000,anongid=1000)
+/media/usb 192.168.1.138(rw,all_squash,insecure,async,no_subtree_check,anonuid=1000,anongid=1000)
+/media/usb 192.168.1.139(rw,all_squash,insecure,async,no_subtree_check,anonuid=1000,anongid=1000)
+sudo exportfs -ra</code></pre>
+      <p>
+        Klart! Du kanske kan starta om din servermaskin, kan inte skada.
+      </p>
+      <p>
+        Gå över till din windowsmaskin, öppna Utforskaren och anslut nätverksplatsen <code>\\192.168.1.105\media\usb\docs</code>. Öppna Filhistorik och koppla in platsen <code>\\192.168.1.105\media\usb\filhistorik</code>.
+      </p>
+
+      <section>
+        <h2>Källor</h2>
+        <ul>
+          <li><a href="https://pimylifeup.com/raspberry-pi-nfs/" target="_blank" rel="noopener noreferrer">https://pimylifeup.com/raspberry-pi-nfs/</a></li>
+          <li><a href="https://help.ubuntu.com/community/SettingUpNFSHowTo" target="_blank" rel="noopener noreferrer">https://help.ubuntu.com/community/SettingUpNFSHowTo</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Alternativ uppkoppling via konsolen.</h2>
+        <p id="utgar-ifran-att-ditt-nfs-share-ar-uppsatt-och-klart-da-med-rattigheter-satta-mot-klienters-ip-adresser-eller-pa-annat-satt">
+          Utgår ifrån att ditt NFS-share är uppsatt och klart, då med rättigheter satta mot klienters IP-adresser eller på annat sätt.
+        </p>
+        <p>
+          Börja med aktivera NFS-klienten i Windows, denna återfinns i Kontrollpanelen -&gt; Program -&gt; Aktivera eller inaktivera Windows-funktioner. Bläddra ner i listan och kryssa för &#8221;Tjänster för NFS&#8221;.
+        </p>
+        <p>
+          Öppna sedan en kommandotolk i Windows och montera ditt NFS-share, vilket kan se ut så här: <code>mount -o anon \\192.168.1.107\volume1\N32 N:</code>
+        </p>
+        <p>
+          Klart! Enheten finns nu i Utforskaren, även efter omstart.
+        </p>
+        <p>
+          Se även:
+        </p>
+        <ul>
+          <li><a href="https://graspingtech.com/mount-nfs-share-windows-10/" target="_blank" rel="noopener noreferrer">https://graspingtech.com/mount-nfs-share-windows-10/</a></li>
+          <li><a href="https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc754350%28v%3dws.10%29" target="_blank" rel="noopener noreferrer">https://docs.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc754350%28v%3dws.10%29</a></li>
+        </ul>
+      </section>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2020-09-01</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>

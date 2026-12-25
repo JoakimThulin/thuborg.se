@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rippa CD med Foobar2000 – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>Rippa CD med Foobar2000</h1>
+      <p class="recipe-meta">Teknik &bull; Ljud och bild</p>
+
+      <ol>
+        <li>Installera först Foobar2000 på din dator, kopiera sedan in paket med flac (och förslagsvis även lame) till valfri mapp på din HDD, tex i egna mappar under c:\program.</li>
+        <li>Skapa en mapp på din HDD där allt rippat material skall lagras, tex c:\Rips.</li>
+        <li>Starta Foobar2000 (i fortsättningen förkortat till FB), mata in en musik-CD att rippa och välj Open Audio CD.</li>
+      </ol>
+
+      <figure class="recipe-image">
+        <img src="../bilder/b1.png" alt="Open Audio CD i Foobar2000">
+      </figure>
+
+      <p>
+        Från dialogrutan som visas väljer du ”Rip”. Om Rip-fönstret helt saknar albuminformation söker du upp detta genom att trycka på knappen ”Lookup” med källan freedb (det här förutsätter tillgång till internet). Med lite tur känns din CD igen och titel och låtnamn kan fyllas i automatiskt såsom i bilden nedan
+      </p>
+
+      <figure class="recipe-image">
+        <img src="../bilder/b2.png" alt="Rip-fönster i Foobar2000 med ifylld albuminformation och låtlista">
+      </figure>
+
+      <p>
+        Tryck sedan på knappen ”Proceed to the Converter dialog”, välj i Output format att använda FLAC, tryck sedan Back
+      </p>
+
+      <figure class="recipe-image">
+        <img src="../bilder/b3.png" alt="Converter-dialog i Foobar2000 med FLAC valt som utformat">
+      </figure>
+
+      <p>
+        Vill du istället rippa till MP3 med LAME bör du först hämta encoder från den här platsen: <a href="https://www.rarewares.org/mp3-lame-bundle.php" target="_blank" rel="noopener noreferrer">https://www.rarewares.org/mp3-lame-bundle.php</a>. Ställ in LAME efter vad du vill rippa, välj förslagsvis V2 för musik och V8 för ljudböcker. Öppna dialogen för destination och fyll i den på ett sätt som motsvarar skärmdumpen nedan:
+      </p>
+
+      <figure class="recipe-image">
+        <img src="../bilder/b4.png" alt="Destinationsdialog i Foobar2000 med fullständigt filnamnsformat">
+      </figure>
+
+      <p>
+        Särskilt viktigt är att ange ”Name format” på det sätt som angetts: <code>%artist% - %album%/%artist% - %album% - %tracknumber% - %title%</code>.
+      </p>
+      <p>
+        Om du tycker att filnamnen blir onödigt långa så kan du korta ner mallen till följande: <code>%artist% - %album%/%tracknumber% - %title%</code>.
+      </p>
+      <p>
+        Dialogen kommer då att se ut så här istället:
+      </p>
+
+      <figure class="recipe-image">
+        <img src="../bilder/b5.png" alt="Destinationsdialog i Foobar2000 med kortare namnformat">
+      </figure>
+
+      <p>
+        Tryck på Back och välj sedan att spara din inställning som en Preset, i det här fallet valdes namnet ”flac, enkelCD”. Tryck sedan på Convert och rippningen startar, första gången du gör detta kommer FB att fråga dig var du har filen flac.exe, FB frågar inte detta fler gånger. När du sedan skall rippa nästa CD kan du välja metod direkt genom att att välja denna preset enligt bilden nedan och trycka på knappen ”Rip now using one of the existing presets”.
+      </p>
+
+      <figure class="recipe-image">
+        <img src="../bilder/b6.png" alt="Val av sparad preset i Foobar2000 för snabb rippning">
+      </figure>
+
+      <p>
+        Klart!
+      </p>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2019-01-01</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rippa CD i Linux – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>Rippa CD i Linux</h1>
+      <p class="recipe-meta">Teknik &bull; Ljud och bild</p>
+
+      <p>
+        Man kan med enkelhet få en huvudlös Ubuntu Server att rippa CD till FLAC automatiskt på nästan samma sätt som i <a href="https://www.vortexbox.org/" target="_blank" rel="noopener noreferrer">VortexBox</a>.
+      </p>
+      <p>
+        Du rippar en CD genom att stoppa in skivan i CD-läsaren på maskinen, öppna en terminal och starta rippen med: <code>abcde</code>
+      </p>
+      <p>
+        När skivan är rippad matas den ut ur maskinen. De rippade filerna kommer att ligga i användarens hemkatalog, hämta dessa till din dator med FTP.
+      </p>
+      <p>
+        Men installera först följande programvaror: <code>sudo apt install abcde flac cd-discid cdparanoia icedax</code>
+      </p>
+      <p>
+        Redigera conf-filen: <code>sudo nano /etc/abcde.conf</code> med följande innehåll:
+      </p>
+      <pre><code>CDDBMETHOD=musicbrainz,cdtext
+CDDBPROTO=6
+FLACENCODERSYNTAX=flac
+CDROMREADERSYNTAX=cdparanoia
+PADTRACKS=y
+INTERACTIVE=n
+FLAC=flac
+CDPARANOIA=cdparanoia
+CDDISCID=cd-discid
+METAFLAC=metaflac
+NORMALIZE=normalize-audio
+GLYRC=glyrc
+IDENTIFY=identify
+CONVERT=convert
+DISPLAYCMD=display
+FLACOPTS="--silent"
+CDPARANOIAOPTS="--never-skip=40"
+ACTIONS=default,getalbumart
+OUTPUTDIR="$HOME/cdrips/"
+OUTPUTTYPE=flac
+OUTPUTFORMAT='${ARTISTFILE} - ${ALBUMFILE}/${TRACKNUM} - ${ARTISTFILE} - ${TRACKFILE}'
+VAOUTPUTFORMAT='VA - ${ALBUMFILE}/${TRACKNUM} - ${ARTISTFILE} - ${TRACKFILE}'
+LOWDISK=n
+ALBUMARTFILE="folder.jpg"
+ALBUMARTTYPE="JPEG"
+DISPLAYCMDOPTS="-resize 512x512 -title abcde_album_art"
+ALBUMARTALWAYSCONVERT="n"
+mungefilename ()
+{
+echo "$@" | sed s,:,-,g | tr / _ | tr -d \'\"\?\[:cntrl:\]
+}
+EJECTCD=y</code></pre>
+      <p>
+        <del>Ge alla användare rättigheter i området där FLAC-filerna skall sparas <code>sudo chown nobody:nogroup /srv/samba/bimbokosmos/</code> <code>sudo chmod -R +rw /srv/samba/bimbokosmos/</code></del>
+      </p>
+
+      <section>
+        <h2>Referenser</h2>
+        <ul>
+          <li><a href="https://pricklytech.wordpress.com/2013/02/15/ubuntu-ripping-audio-cds-to-flac-and-mp3-with-abcde/" target="_blank" rel="noopener noreferrer">pricklytech.wordpress.com</a></li>
+          <li><a href="https://www.mankier.com/1/abcde" target="_blank" rel="noopener noreferrer">abcde man page</a></li>
+          <li><a href="https://www.xiph.org/paranoia/faq.html" target="_blank" rel="noopener noreferrer">CDDA Paranoia Frequently Asked Questions (xiph.org)</a></li>
+        </ul>
+      </section>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2016-07-07</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>

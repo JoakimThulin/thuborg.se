@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rippa DVD i Linux – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>Rippa DVD i Linux</h1>
+      <p class="recipe-meta">Teknik &bull; Ljud och bild</p>
+
+      <p>
+        Så här rippar du en DVD via konsol i Ubuntu Server.
+      </p>
+
+      <ol>
+        <li>Stoppa in DVD-skivan i läsaren</li>
+        <li>Rippa skivan <code>sh rip-dvd.sh</code></li>
+        <li>Nu kan du ta ut skivan från DVD-läsaren och hämta hem innehållet med en FTP-klient</li>
+        <li>Överväg att konvertera innehållet till Matroska videoformat med MakeMKV eller till en iso med <code>genisoimage -udf -V DVD01 -o dvd01.iso DVD01</code></li>
+      </ol>
+
+      <section>
+        <h2>Förberedelser på servern</h2>
+        <p>
+          Men innan du rippar måste du först preparera din server med följande:
+        </p>
+
+        <ol>
+          <li>Installera vobcopy <code>sudo apt install vobcopy</code></li>
+          <li>Installera Restricted Extras (inte nödvändigt) <code>sudo apt install ubuntu-restricted-extras</code></li>
+          <li>Installera libdvdcss (paketet finns inte längre, måste bygga det själv) <code>sudo apt install libdvdcss2</code></li>
+          <li>Installera genisoimage (om du vill kunna göra ISO-avbildningar) <code>sudo apt install genisoimage</code></li>
+          <li>Kolla om din optiska läsare är synlig <code>sudo dmesg | grep sr</code></li>
+          <li>Skapa en monteringspunkt <code>sudo mkdir /mycd</code></li>
+          <li>
+            Skapa ett script (<code>rip-dvd.sh</code>) i din hemkatalog som automatiserar processen:
+            <pre><code>#!/bin/bash
+sudo mount -t iso9660 -o ro /dev/dvd /mycd
+vobcopy -m
+sudo umount /dev/dvd
+sudo eject /dev/dvd</code></pre>
+            <p>Se till att scriptet blir körbart med detta kommando:</p>
+            <code>chmod +x rip-dvd.sh</code>
+          </li>
+          <li>
+            Alternativt script (<code>rip-dvd-iso.sh katalog</code>) i din hemkatalog som automatiserar processen, men lägger filerna i given katalog och sedan skapar en iso med detta namn:
+            <pre><code>#!/bin/bash
+mkdir $1
+sudo mount -t iso9660 -o ro /dev/dvd /mycd
+vobcopy -m -o $1
+genisoimage -udf -V $1 -o $1.iso $1
+sudo umount /dev/dvd
+sudo eject /dev/dvd</code></pre>
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Länkar</h2>
+        <ul>
+          <li><a href="https://ubuntuforums.org/showthread.php?t=1723578" target="_blank" rel="noopener noreferrer">https://ubuntuforums.org/showthread.php?t=1723578</a></li>
+          <li><a href="https://linux.goeszen.com/how-to-copy-a-dvd-to-disk.html" target="_blank" rel="noopener noreferrer">https://linux.goeszen.com/how-to-copy-a-dvd-to-disk.html</a></li>
+          <li><a href="https://www.makemkv.com/download/" target="_blank" rel="noopener noreferrer">https://www.makemkv.com/download/</a></li>
+          <li><a href="https://libre-software.net/linux/dvd-support-on-ubuntu-linux-mint/" target="_blank" rel="noopener noreferrer">https://libre-software.net/linux/dvd-support-on-ubuntu-linux-mint/</a></li>
+          <li><a href="https://wiki.debian.org/genisoimage" target="_blank" rel="noopener noreferrer">https://wiki.debian.org/genisoimage</a></li>
+        </ul>
+      </section>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2016-07-07</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>

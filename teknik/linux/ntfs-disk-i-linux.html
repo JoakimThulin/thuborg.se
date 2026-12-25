@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NTFS-disk i Linux – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>NTFS-disk i Linux</h1>
+      <p class="recipe-meta">Teknik &bull; Linux med Raspberry Pi</p>
+
+      <ol>
+        <li>Koppla in din USB-disk och kolla vad den får för beteckning med: <code>sudo fdisk -l</code>. Troligen står det /dev/sda1 på sista raden.</li>
+        <li>Skapa en monteringspunkt för din NAS-disk: <code>sudo mkdir /media/usb</code>.</li>
+        <li>Se till att NAS-disken monteras mot monteringspunkten vid uppstart: <code>sudo nano /etc/fstab</code>.</li>
+        <li>Lägg till följande rad sist i filen: <code>/dev/sda1 /media/usb ntfs-3g rw,default 0 0</code>.</li>
+        <li>Starta om: <code>sudo reboot</code>.</li>
+        <li>Kolla om du ser roten på din USB-disk med: <code>ls -a /media/usb</code>.</li>
+      </ol>
+
+      <p>
+        <a href="https://forums.raspberrypi.com/viewtopic.php?t=104681" target="_blank" rel="noopener noreferrer">https://forums.raspberrypi.com/viewtopic.php?t=104681</a>
+      </p>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2022-12-05</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>

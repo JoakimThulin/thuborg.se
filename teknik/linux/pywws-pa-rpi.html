@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>pywws på RPi – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>pywws på RPi</h1>
+      <p class="recipe-meta">Teknik &bull; Linux med Raspberry Pi</p>
+
+      <p>
+        Kolla aktuell version av pywws med <code>python3 -m pywws.version</code> och för Gnuplot med <code>gnuplot -V</code>.
+      </p>
+      <p>
+        Kolla pywws status med <code>service pywws status</code>, avbryt med <code>q</code>. Titta i loggfilen med <code>cat /var/log/kimbo/pywws.log</code>, eller i status.ini med <code>cat weather/data/status.ini</code>.
+      </p>
+      <p>
+        Uppdatera pywws med <code>sudo pip3 install -U pywws</code>. Nyinstallation med samma, fast utan parametern <code>-U</code>.
+      </p>
+      <p>
+        Följande två kommandon kommer troligen att störa din USB-port och tvinga pywws-tjänsten att starta om: <code>pywws-testweatherstation</code> och <code>pywws-livelog -vvv ~/weather/data</code>.
+      </p>
+      <p>
+        För att manuellt exekvera ett eller flera av textmallarna körs följande kommandon:
+      </p>
+      <pre><code>python3 -m pywws.template /home/kimbo/weather/data/ /home/kimbo/weather/templates/6hrs.txt /home/kimbo/weather/tmp/output/6hrs.txt
+python3 -m pywws.template /home/kimbo/weather/data/ /home/kimbo/weather/templates/24hrs.txt /home/kimbo/weather/tmp/output/24hrs.txt
+python3 -m pywws.template /home/kimbo/weather/data/ /home/kimbo/weather/templates/7days.txt /home/kimbo/weather/tmp/output/7days.txt
+python3 -m pywws.template /home/kimbo/weather/data/ /home/kimbo/weather/templates/allmonths.txt /home/kimbo/weather/tmp/output/allmonths.txt</code></pre>
+      <p>
+        För att överföra resultatfilerna till den webbplats där de gör nytta, måste FTP-tjänsten startas manuellt:
+      </p>
+      <pre><code>python3 -m pywws.service.ftp /home/kimbo/weather/data/ /home/kimbo/weather/tmp/output/6hrs.txt
+python3 -m pywws.service.ftp /home/kimbo/weather/data/ /home/kimbo/weather/tmp/output/24hrs.txt
+python3 -m pywws.service.ftp /home/kimbo/weather/data/ /home/kimbo/weather/tmp/output/7days.txt
+python3 -m pywws.service.ftp /home/kimbo/weather/data/ /home/kimbo/weather/tmp/output/allmonths.txt</code></pre>
+      <p>
+        På motsvarande sätt skapar och skickar du en plot:
+      </p>
+      <pre><code>python3 -m pywws.plot /home/kimbo/weather/data/ /home/kimbo/weather/tmp/ /home/kimbo/weather/graph_templates/2019.png.xml /home/kimbo/weather/tmp/output/2019.png
+python3 -m pywws.service.ftp /home/kimbo/weather/data/ /home/kimbo/weather/tmp/output/2019.png</code></pre>
+
+      <section>
+        <h2>Installation</h2>
+        <p>
+          Om du uppgraderar från en befintlig installation av pywws behöver du spara undan gamla väderdata och inställningsfiler. Starta en FTP-klient, logga in i din RPi och spara ner allt under mappen kimbo/weather. Kom ihåg att det är smakfullt om FTP-klienten bevarar de ursprungliga tidsstämplarna på de sparade filerna.
+        </p>
+        <p>
+          Börja med att få igång din RPi såsom beskrivs i guiden för NAS på en RPi. Öppna sedan en terminal och installera följande beroenden:
+        </p>
+        <p>
+          <strong>Börja med att installera dessa:</strong>
+        </p>
+        <pre><code>sudo apt install gnuplot
+sudo apt install python3-pip</code></pre>
+        <p>
+          <strong>Debian 12 (fungerar dåligt hösten 2023, undvik):</strong>
+        </p>
+        <pre><code>sudo apt install python3-libusb1
+sudo apt install python3-daemon
+sudo apt install python3-pywws</code></pre>
+        <p>
+          <strong>Debian 11:</strong>
+        </p>
+        <pre><code>pip3 install --upgrade pip
+pip3 install libusb1
+pip3 install pyusb --pre
+pip3 install python-daemon
+<s>pip3 install requests</s>
+pip3 install pywws --pre</code></pre>
+        <ul>
+          <li><a href="https://groups.google.com/d/msg/pywws/tAL-v-9UxLQ/13kxu7mLbXcJ" target="_blank" rel="noopener noreferrer">https://groups.google.com/d/msg/pywws/tAL-v-9UxLQ/13kxu7mLbXcJ</a></li>
+          <li><a href="https://pywws.readthedocs.io/en/latest/essentials/dependencies.html" target="_blank" rel="noopener noreferrer">https://pywws.readthedocs.io/en/latest/essentials/dependencies.html</a></li>
+        </ul>
+
+        <h3>Skapa kataloger för dina väderdata:</h3>
+        <pre><code>mkdir ~/weather
+mkdir ~/weather/data
+mkdir ~/weather/tmp</code></pre>
+        <p>
+          Kopiera över mapparna &#8221;modules&#8221;, &#8221;graph_templates&#8221; och &#8221;templates&#8221; med innehåll till mappen &#8221;weather&#8221; med en FTP-klient. Kopiera över mappen &#8221;raw&#8221; med innehåll samt filerna &#8221;status.ini&#8221; och &#8221;weather.ini&#8221; till mappen &#8221;data&#8221;.
+        </p>
+        <p>
+          Kör Reprocess (det här tar 27 timmar med tio års data på en RPi 2, en fjärdedel av den tiden på en RPi 4), det funkar också att kopiera över allt innehåll från data-mappen och köra Reprocess vid ett senare tillfälle.
+        </p>
+        <p>
+          <code>python3 -m pywws.reprocess -v ~/weather/data</code>
+        </p>
+
+        <h3>USB-porten</h3>
+        <p>
+          Låt USB-porten bli åtkomlig för användaren kimbo:<br>
+          <code>sudo nano /etc/udev/rules.d/39-weather-station.rules</code><br>
+          Med följande innehåll:
+        </p>
+        <pre><code>SUBSYSTEM=="usb" \
+, ATTRS{idVendor}=="1941" \
+, ATTRS{idProduct}=="8021" \
+, OWNER="kimbo" \
+, TAG+="systemd" \
+, ENV{SYSTEMD_WANTS}="pywws.service"</code></pre>
+
+        <h3>Starta pywws livelogging vid uppstart</h3>
+        <p>
+          <code>sudo nano /etc/systemd/system/pywws.service</code>
+        </p>
+        <p>
+          Lägg till följande rader:
+        </p>
+        <pre><code>[Unit]
+Description=pywws weather station live logging
+After=time-sync.target
+
+[Service]
+Type=simple
+User=kimbo
+Restart=on-failure
+PermissionsStartOnly=true
+ExecStartPre=/bin/mkdir -p /var/log/kimbo
+ExecStartPre=/bin/chown -R kimbo:nogroup /var/log/kimbo/
+ExecStart=/usr/local/bin/pywws-livelog -v -l /var/log/kimbo/pywws.log /home/kimbo/weather/data/</code></pre>
+        <p>
+          <a href="https://pywws.readthedocs.io/en/latest/guides/livelogging.html#run-in-the-background" target="_blank" rel="noopener noreferrer">https://pywws.readthedocs.io/en/latest/guides/livelogging.html#run-in-the-background</a>
+        </p>
+      </section>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2024-08-24</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>

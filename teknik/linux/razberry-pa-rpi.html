@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Razberry på RPi – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>Razberry på RPi</h1>
+      <p class="recipe-meta">Teknik &bull; Linux med Raspberry Pi</p>
+
+      <p>
+        Om du vill sätta upp en Razberry från <a href="https://z-wave.me/" target="_blank" rel="noopener noreferrer">Z-Wave.Me</a> med en RPi på <a href="https://www.raspberrypi.org/downloads/raspbian/" target="_blank" rel="noopener noreferrer">Raspbian Stretch</a> gör du så här:
+      </p>
+      <p>
+        Installera stretch enligt andra guider, kom ihåg att koppla in GPIO i raspi-config.
+      </p>
+      <p>
+        Installera Z-Way-servern från SSH-terminalen:
+      </p>
+      <pre><code>wget -q -O - support.zwave.eu/libs | sudo bash
+wget -q -O - razberry.z-wave.me/install | sudo bash</code></pre>
+      <p>
+        Källa: <a href="https://forum.z-wave.me/viewtopic.php?f=3419&amp;t=28787#p76511" target="_blank" rel="noopener noreferrer">https://forum.z-wave.me/viewtopic.php?f=3419&amp;t=28787#p76511</a>
+      </p>
+      <p>
+        Kolla sedan om servern är igång med:
+      </p>
+      <pre><code>systemctl status z-way-server
+sudo reboot</code></pre>
+      <p>
+        Anslut lokalt med <code>192.168.X.YYY:8083</code>
+      </p>
+      <p>
+        Anteckna ditt smart home id från skärmen<br>
+        Ge användaren admin ett pw och fortsätt
+      </p>
+      <p>
+        Du kommer sedan till ett välkommenfönster:<br>
+        <code>http://192.168.X.YYY:8083/smarthome/#/dashboard/firstlogin</code><br>
+        Med följande text:
+      </p>
+      <blockquote>
+        <p>
+          Welcome to your Smart Home<br>
+          This interface allows managing your Smart Home equipped with interconnected Z-Wave devices. It will show every function of the device as one single Element (In case a physical device has multiple functions like switching and metering – it will generate multiple elements). All elements are listed in the Element View and can be filtered by function type (switch, dimmer, sensor) or other filtering criteria.
+        </p>
+        <p>
+          Each Element has an Element Configuration Dialog to rename it or to hide it in case was created but it is not needed. Important elements can be marked to be shown in the Dashboard. Additionally the elements can be grouped into rooms.
+        </p>
+        <p>
+          Every change of a sensor value or a switching status is called an Event and is shown in the Timeline. Filtering allows monitoring the changes of one single function or device.
+        </p>
+        <p>
+          All other functions such as time triggered actions, the use of information from the Internet, scenes plugin of other technologies and service are realized in Apps. These apps can create none, one or multiple new elements and events. The menu allows downloading, activating and configuring your Apps.
+        </p>
+      </blockquote>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2019-03-01</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>

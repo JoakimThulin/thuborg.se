@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rsync – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>Rsync</h1>
+      <p class="recipe-meta">Teknik &bull; Linux med Raspberry Pi</p>
+
+      <section>
+        <h2>Server-&gt;Server</h2>
+        <p>
+          Gör så här för att rsync-backup av ett share i Debian till ett motsvarande share i en annan Debianserver:
+        </p>
+        <p>
+          Öppna först en terminal i källservern. Följande kommando kommer att säkerhetskopiera allt innehåll och undermappar i katalogen <code>/media/usb/docs/Film/Källa</code> till katalogen <code>/media/joakim/BackupA/Mål</code> på servern på IP-adress 53, rotkatalogerna Källa och Mål kommer inte att röras: <code>rsync --delete -arv -e ssh /media/usb/docs/Film/Källa/ joakim@192.168.1.53:/media/joakim/BackupA/Mål/</code>
+        </p>
+        <p>
+          I fallet då målet är en användarmapp kan kommandot se ut så här: <code>rsync --delete -arv -e ssh /media/usb/docs/Musik/flac/ joakim@192.168.1.53:/home/joakim/Musik/FLAC-arkiv/</code>
+        </p>
+        <p>
+          När olyckan varit framme, filer i källmappen har försvunnit och behov uppstått att läsa tillbaka material från målmappen, så vänder man på hela processen och kör från en terminal i målservern istället samt byter plats på mapparna i rsync-kommandot: <code>rsync --delete -arv -e ssh /home/joakim/Musik/FLAC-arkiv/ kimbo@192.168.1.105:/media/usb/docs/Musik/flac/</code>
+        </p>
+        <ul>
+          <li><a href="https://www.techrepublic.com/article/how-to-back-up-over-a-network-using-rsync/" target="_blank" rel="noopener noreferrer">https://www.techrepublic.com/article/how-to-back-up-over-a-network-using-rsync/</a></li>
+          <li><a href="https://www.comentum.com/rsync.html" target="_blank" rel="noopener noreferrer">https://www.comentum.com/rsync.html</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Server-&gt;USB</h2>
+        <p>
+          Gör så här för att göra rsync-backup av ditt samba-share i Ubuntu server till en extern disk:
+        </p>
+        <ol>
+          <li>Anslut fysiskt en extern hårddisk till en USB-port på servern.</li>
+          <li>Öppna en terminal mot servern. Kolla att disken är synlig på servern <code>lsblk</code>. Kolla sedan vilken typ enheten är <code>sudo lshw</code>.</li>
+          <li>Montera den externa disken genom att köra följande: <code>sh mount-usb.sh</code></li>
+          <li>Kontrollera sedan att disken har hamnat rätt med <code>df -h</code>, du skall hitta disken på /dev/sdb1 och monterat på /media/usb</li>
+          <li>Kör sedan backup med: <code>sh backup-usb.sh</code></li>
+          <li>När backupen är klar avmonteras disken med: <code>sh umount-usb.sh</code></li>
+          <li>Kontrollera att disken är avmonterad genom att köra <code>df -h</code> igen, /dev/sdb1 skall inte längre synas i listan.</li>
+          <li>Nu kan du koppla bort den fysiska disken från USB-porten på serven.</li>
+        </ol>
+        <p>
+          Så här ser de tre skripten ut:
+        </p>
+      </section>
+
+      <section>
+        <h2>USB-&gt;Server</h2>
+        <p>
+          Följ proceduren för Server-&gt;USB, men ersätt skriptet backup-usb med restore-usb. Processen kommer att ta flera timmar att slutföra. När processen är klar ligger filerna under mappen bimbokosmos/storage/bimbokosmos, vilket är tokigt, de skall ju ligga direkt under bimbokosmos, dessutom ägs filerna av root. Öppna en terminal och kör <code>sudo chown -R sambauser /srv/samba/bimbokosmos</code>
+        </p>
+        <p>
+          ägarskapet återställs därmed, använd sedan Windows Utforskare eller liknande och flytta filerna till önskad plats, sedan kan mappen storage raderas.
+        </p>
+
+        <h3>mount-usb.sh</h3>
+        <pre><code>#!/bin/bash
+#sudo mkdir /media/usb
+sudo mount /dev/sdb1 /media/usb</code></pre>
+
+        <h3>backup-usb.sh</h3>
+        <pre><code>#!/bin/bash
+sudo rsync -rltDvu --modify-window=1 --progress --delete --delete-excluded /srv/samba/bimbokosmos /media/usb/storage
+sudo rsync -rltDvu --modify-window=1 --progress --delete --delete-excluded ~/backup-usb.sh /media/usb/storage/
+sudo rsync -rltDvu --modify-window=1 --progress --delete --delete-excluded ~/restore-usb.sh /media/usb/storage/
+sudo rsync -rltDvu --modify-window=1 --progress --delete --delete-excluded ~/mount-usb.sh /media/usb/storage/
+sudo rsync -rltDvu --modify-window=1 --progress --delete --delete-excluded ~/umount-usb.sh /media/usb/storage/</code></pre>
+
+        <h3>umount-usb.sh</h3>
+        <pre><code>#!/bin/bash
+sudo umount /media/usb</code></pre>
+
+        <p>
+          Kan skapa ett restoreskript också, bra att ha för att återställa en backup till en nyinstallerad server, i grund och botten ett omvänt backupskript. Tyvärr hamnar mapparna lite galet, vilket får fixas till manuellt i efterhand.
+        </p>
+
+        <h3>restore-usb.sh</h3>
+        <pre><code>#!/bin/bash
+sudo rsync -rltDvu --modify-window=1 --progress --delete --delete-excluded /media/usb/storage /srv/samba/bimbokosmos</code></pre>
+
+        <p>
+          Se till att skripten blir körbara med denna:
+        </p>
+        <pre><code>chmod +x mount-usb.sh
+chmod +x umount-usb.sh
+chmod +x backup-usb.sh
+chmod +x restore-usb.sh</code></pre>
+
+        <ul>
+          <li><a href="https://askubuntu.com/questions/229589/how-to-make-a-file-e-g-a-sh-script-executable-so-it-can-be-run-from-a-termi" target="_blank" rel="noopener noreferrer">https://askubuntu.com/questions/229589/how-to-make-a-file-e-g-a-sh-script-executable-so-it-can-be-run-from-a-termi</a></li>
+          <li><a href="https://askubuntu.com/questions/285539/detect-and-mount-devices" target="_blank" rel="noopener noreferrer">https://askubuntu.com/questions/285539/detect-and-mount-devices</a></li>
+        </ul>
+      </section>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2022-08-01</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>

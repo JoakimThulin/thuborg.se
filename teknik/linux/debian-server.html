@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debian Server – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>Debian Server</h1>
+      <p class="recipe-meta">Teknik &bull; Linux med Raspberry Pi</p>
+
+      <p>
+        Följ dessa steg för att göra i ordning en Debian Server med SSH.
+      </p>
+
+      <section>
+        <h2>Skapa installationsmedia</h2>
+        <p>
+          <a href="https://cdimage.debian.org/cdimage/unofficial/non-free/cd-including-firmware/" target="_blank" rel="noopener noreferrer">Hämta installationsmedia</a> som ISO-avbildning, för över till USB-sticka.
+        </p>
+        <p>
+          Från Windows sker överföringen enklast via <a href="https://www.balena.io/etcher/" target="_blank" rel="noopener noreferrer">balena Etcher</a> eller <a href="https://launchpad.net/win32-image-writer" target="_blank" rel="noopener noreferrer">Win32 Disk Imager</a>. Starta programmet, peka ut ISO och USB-stickan, tryck sedan på Write-knappen.
+        </p>
+        <p>
+          Från Linux börjar man med att avmontera stickan <code>sudo umount /dev/sdb1</code>. Kopiera sedan över innehållet från ISO till sticka med <code>sudo dd if=/path/to/file.iso of=/dev/sdb bs=1M</code>.
+        </p>
+        <p>
+          Referenser:<br>
+          <a href="https://www.tecmint.com/install-debian-11-minimal-server/" target="_blank" rel="noopener noreferrer">How to Install Debian 11 (Bullseye) Server Using Net Install (tecmint.com)</a>
+        </p>
+      </section>
+
+      <section>
+        <h2>Installera Debian</h2>
+        <p>
+          Koppla in tangentbord, nätverkssladd och monitor i maskinen och boota upp på stickan (oftast F12, F2 eller Esc).
+        </p>
+        <ul>
+          <li>Välj Sverige och allt svenskt</li>
+          <li>Ange ett värdnamn, till exempel nas</li>
+          <li>Skapa ett användarkonto</li>
+          <li>Kryptera inte hemkatalogen</li>
+          <li>Avmontera alla tidigare monterade partitioner</li>
+          <li>Hela disken guidad</li>
+          <li>Lämna proxy tomt</li>
+          <li>Installera paketet: SSH server</li>
+          <li>Installera GRUB i huvudstartsektorn på /dev/sda</li>
+        </ul>
+        <p>
+          Koppla ur stickan, starta om, logga in med den nya användaren. Gör sedan följande:
+        </p>
+        <ul>
+          <li><code><s>sudo nano /etc/apt/apt.conf.d/99force-ipv4</s></code></li>
+          <li><s>Skriv följande i filen: <code>Acquire::ForceIPv4 "true";</code></s></li>
+          <li><code>sudo apt update &amp;&amp; sudo apt upgrade -y</code></li>
+          <li>Om du vill ge root ett pw, kör följande: <code>sudo passwd root</code>.</li>
+        </ul>
+        <p>
+          Från denna punkt kan du välja att koppla bort monitor och tangentbord och starta servern headless. Innan du tar bort monitor och tangentbord måste du först stänga av maskinen med: <code>sudo shutdown -h now</code>.
+        </p>
+        <p>
+          Källa: <a href="https://unix.stackexchange.com/questions/9940/convince-apt-get-not-to-use-ipv6-method/100887#100887" target="_blank" rel="noopener noreferrer">https://unix.stackexchange.com/questions/9940/convince-apt-get-not-to-use-ipv6-method</a>
+        </p>
+      </section>
+
+      <section>
+        <h2>Rättigheter i Apache</h2>
+        <pre><code>sudo adduser kimbo www-data
+sudo chown -R www-data:www-data /var/www/html
+sudo chmod -R g+rw /var/www/html</code></pre>
+
+        <h3>Länkar</h3>
+        <ul>
+          <li><a href="http://stackoverflow.com/questions/12507490/usb-bootable-in-ubuntu-12-04" target="_blank" rel="noopener noreferrer">Ubuntu på sticka</a></li>
+          <li><a href="http://ubuntuforums.org/showthread.php?t=2107090" target="_blank" rel="noopener noreferrer">Ubuntu root pw</a></li>
+          <li><a href="https://help.ubuntu.com/community/ApacheMySQLPHP" target="_blank" rel="noopener noreferrer">Apache MySQL PHP</a></li>
+          <li><a href="http://www.tecmint.com/install-lamp-apache-php-7-and-mariadb-10-on-ubuntu-16-04/" target="_blank" rel="noopener noreferrer">Apache2 och PHP7.0</a></li>
+          <li><a href="http://askubuntu.com/questions/19898/whats-the-simplest-way-to-edit-and-add-files-to-var-www" target="_blank" rel="noopener noreferrer">Apache rättigheter</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Konfigurera MariaDB</h2>
+        <p>
+          <code>sudo apt install php-mbstring</code>
+        </p>
+        <p>
+          Följ anvisningarna i <a href="https://www.digitalocean.com/community/tutorials/how-to-install-linux-apache-mariadb-php-lamp-stack-on-debian-11" target="_blank" rel="noopener noreferrer">How To Install Linux, Apache, MariaDB, PHP (LAMP) stack on Debian 11 | DigitalOcean</a>, när det är dags att sätta din användare, starta MariaDB-tolken med: <code>sudo mariadb</code>. Inne i MariaDB-tolken skapas användare med:
+        </p>
+        <pre><code>GRANT ALL PRIVILEGES ON *.* TO 'kimbo'@'localhost' IDENTIFIED BY 'kimbopassword' WITH GRANT OPTION;
+SET GLOBAL character_set_server='latin1';
+CREATE DATABASE thuborg_se_db_2;</code></pre>
+        <p>
+          Gå ur MySQL-tolken med: <code>exit</code>
+        </p>
+      </section>
+
+      <section>
+        <h2>Python</h2>
+        <ul>
+          <li><a href="https://www.cyberciti.biz/faq/debian-linux-install-gnu-gcc-compiler/" target="_blank" rel="noopener noreferrer">https://www.cyberciti.biz/faq/debian-linux-install-gnu-gcc-compiler/</a></li>
+          <li><a href="https://idroot.us/install-python-3-7-debian-9-stretch/" target="_blank" rel="noopener noreferrer">https://idroot.us/install-python-3-7-debian-9-stretch/</a></li>
+        </ul>
+        <p>
+          Notera: Sök upp senaste utgåvan av python (<a href="https://www.python.org/downloads/source/" target="_blank" rel="noopener noreferrer">https://www.python.org/downloads/source/</a>) och ersätt med. Sudo på allt.
+        </p>
+      </section>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2017-11-12</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>

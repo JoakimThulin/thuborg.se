@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tricks i Excel – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>Tricks i Excel</h1>
+      <p class="recipe-meta">Teknik &bull; Andra tricks</p>
+
+      <section>
+        <h2>Dynamiska diagram</h2>
+        <p>
+          Som standard är dataområdet för ett exceldiagram statiskt, vilket gör att när ny data läggs till i bladet, så utökas inte diagrammet med dessa data. Följande procedur fixar detta.
+        </p>
+        <p>
+          Antag att du har ett blad med namnet &#8221;Joakim&#8221;, i A-kolumnen har du datum som du vill visa på X-axeln i diagrammet, i G-kolumnen har du numeriska värden som du vill visa på Y-axeln. Första raden innehåller fältnamnet, första datapunkten finns på andra raden.
+        </p>
+        <p>
+          I Namnhanteraren skapar du två namn av ovanstående på formen:
+        </p>
+        <p>
+          Namn: <code>DateLabels</code><br>
+          Refererar till: <code>=FÖRSKJUTNING(Joakim!$A$2;0;0;ANTALV(Joakim!$A:$A)-1)</code>
+        </p>
+        <p>
+          Namn: <code>HcpResSeries</code><br>
+          Refererar till: <code>=FÖRSKJUTNING(Joakim!$G$2;0;0;ANTALV(Joakim!$G:$G)-1)</code>
+        </p>
+        <p>
+          Öppna Formler-&gt;Namnhanteraren i Excel. Tryck på nytt och ange ett namn i fältet &#8221;Namn&#8221; och en referens i fältet &#8221;Refererar till:&#8221; Använd de två namnen ovan.
+        </p>
+        <p>
+          Markera ditt diagram, högerklicka och välj &#8221;Markera data&#8221;. Markera befintlig förklaringspost till vänster och redigera denna. Ersätt befintliga serievärden med <code>=Joakim!HcpResSeries</code>. Gör samma sak med vågräta axeketiketter till höger, fast här anges istället <code>=Joakim!DateLabels</code>.
+        </p>
+        <p>
+          Se även <a href="https://trumpexcel.com/dynamic-chart-range/" target="_blank" rel="noopener noreferrer">https://trumpexcel.com/dynamic-chart-range/</a>
+        </p>
+      </section>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2021-03-01</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>

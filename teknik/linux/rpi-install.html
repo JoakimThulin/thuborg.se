@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RPi install – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>RPi install</h1>
+      <p class="recipe-meta">Teknik &bull; Linux med Raspberry Pi</p>
+
+      <p>
+        Börja med att <a href="https://www.balena.io/etcher/" target="_blank" rel="noopener noreferrer">preparera ett SD-kort</a> med <a href="https://www.raspberrypi.org/downloads/raspbian/" target="_blank" rel="noopener noreferrer">lämpligt operativsystem</a>, koppla sedan in skärm, tangentbord, nätverkssladd (eller anslutningsuppgifter till ditt WiFi), SD-kort och slutligen ström i din RPi.
+      </p>
+      <p>
+        Skapa användaren kimbo.
+      </p>
+      <p>
+        Starta <code>sudo raspi-config</code>.
+      </p>
+      <ul>
+        <li>Ange anslutningsuppgifter till WiFi</li>
+        <li>Uppdatera raspi-config</li>
+        <li>Välj in SSH-server</li>
+        <li>Välj Sverige och allt svenskt</li>
+        <li>Ange ett värdnamn, till exempel nas</li>
+        <li>Expandera lagring på SD-kortet</li>
+        <li><s>Boot Options: B1 Desktop / CLI: B1 Console</s></li>
+        <li><s>Välj eget lösenord för användaren pi</s></li>
+      </ul>
+      <pre><code><s>sudo reboot</s>
+<s>sudo useradd -m kimbo</s>
+<s>sudo passwd mypassword</s>
+<s>sudo adduser kimbo sudo</s>
+<s>sudo reboot</s></code></pre>
+      <p>
+        <s>Logga in som kimbo</s><br>
+        <code><s>sudo raspi-config</s></code><br>
+        <s>Gå till Boot Options, men välj istället B2 Console Autologin (som kimbo)</s>
+      </p>
+      <p>
+        Stäng ner RPi: <code>sudo shutdown -h now</code>
+      </p>
+      <p>
+        Koppla in RPi headless och öppna en terminal mot RPi:<br>
+        <code>ssh kimbo@192.168.1.105</code>
+      </p>
+      <p>
+        <s>Tvinga bort eventuell IPv6 med:<br>
+        <code>sudo nano /etc/apt/apt.conf.d/99force-ipv4</code><br>
+        Skriv följande i filen:<br>
+        <code>Acquire::ForceIPv4 "true";</code><br>
+        Spara och stäng.</s><br>
+        Uppdatera din RPI med:<br>
+        <code>sudo apt update &amp;&amp; sudo apt full-upgrade -y</code>
+      </p>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2021-10-05</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>

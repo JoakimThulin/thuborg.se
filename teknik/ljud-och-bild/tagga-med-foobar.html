@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tagga med Foobar – Pine Road Brewery</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="icon" type="image/svg+xml" href="../../icons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../../icons/android-chrome-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="../../icons/android-chrome-512x512.png">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav>
+      <a href="../index.html">&larr; Tillbaka till innehållsförteckningen</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <article>
+      <h1>Tagga med Foobar</h1>
+      <p class="recipe-meta">Teknik &bull; Ljud och bild</p>
+
+      <p>
+        Din nyköpta ljudbok eller CD är rippad och klar, men taggarna är inte som du vill ha dem. Foobar 2000 fixar detta.
+      </p>
+
+      <section>
+        <h2>Fall 1</h2>
+        <p>
+          Du vill ha en ljudbok i bilen, boken består av flera hundra filer, så filerna skall numreras med tre siffror för att sorteringen i spelaren inte skall knasa. Du vill dessutom att titeln på varje spår skall ge dig en uppfattning om hur långt du kommit i boken.
+        </p>
+
+        <figure class="recipe-image">
+          <img src="../bilder/foobar_x_2.png" alt="Byta namn på filer i Foobar2000">
+          <figcaption>Börja med att döpa om filerna i Foobar.</figcaption>
+        </figure>
+
+        <figure class="recipe-image">
+          <img src="../bilder/foobar_x_3.png" alt="Mönster för tresiffrig spårnumrering i Foobar2000">
+          <figcaption>Ange det här mönstret: <code>$num(%tracknumber%,3) stalker</code>.</figcaption>
+        </figure>
+
+        <figure class="recipe-image">
+          <img src="../bilder/foobar_x_1.png" alt="Ändra spårtitlar i Foobar2000">
+          <figcaption>Ändra sedan spårens titlar. Ange den här källan (Other&#8230;): <code>Stalker %tracknumber%/242</code> och det här mönstret: <code>%title%</code>.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Länkar</h2>
+        <p>
+          <a href="https://hydrogenaud.io/index.php/topic,66936.msg596836.html#msg596836http://wiki.hydrogenaud.io/index.php?title=Foobar2000:Titleformat_Exampleshttp://www.foobar2000.org/download" target="_blank" rel="noopener noreferrer">https://hydrogenaud.io/index.php/topic,66936.msg596836.html#msg596836http://wiki.hydrogenaud.io/index.php?title=Foobar2000:Titleformat_Exampleshttp://www.foobar2000.org/download</a>
+        </p>
+      </section>
+
+      <section>
+        <h2>Ytterligare filhantering</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Fall</th>
+              <th>Operation type</th>
+              <th>Destination</th>
+              <th>Pattern</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Samlingsalbum på flera skivor, sätt AlbumArtist till VA. (VA-MultiCD)</td>
+              <td>Move</td>
+              <td><code>C:\Joakim\_Rips</code></td>
+              <td><code>VA – %album%/%disc%.%tracknumber% %artist% – %title%</code></td>
+            </tr>
+            <tr>
+              <td>Album på flera skivor från en artist. (MultiCD)</td>
+              <td>Move</td>
+              <td><code>C:\Joakim\_Rips</code></td>
+              <td><code>%artist% – %album%/%disc%.%tracknumber% %title%</code></td>
+            </tr>
+            <tr>
+              <td>Ljudbok, enkel CD</td>
+              <td>Copy to/Move to</td>
+              <td></td>
+              <td><code>%artist% &#8211; %album%\tr$num(%tracknumber%,3)</code></td>
+            </tr>
+            <tr>
+              <td>Ljudbok, multiCD</td>
+              <td>Copy to/Move to</td>
+              <td></td>
+              <td><code>%artist% &#8211; %album%\cd$num(%discnumber%,2)tr$num(%tracknumber%,2)</code></td>
+            </tr>
+            <tr>
+              <td>Med nummer</td>
+              <td>Copy to/Move to</td>
+              <td></td>
+              <td><code>%artist% &#8211; %album%\%tracknumber% %title%</code></td>
+            </tr>
+            <tr>
+              <td>Utan nummer</td>
+              <td>Copy to/Move to</td>
+              <td></td>
+              <td><code>%artist% &#8211; %album%\%title%</code></td>
+            </tr>
+            <tr>
+              <td>VAX</td>
+              <td>Copy to/Move to</td>
+              <td></td>
+              <td><code>VAX &#8211; %album%\%tracknumber% %title%</code></td>
+            </tr>
+            <tr>
+              <td>artist &#8211; title</td>
+              <td>Rename to</td>
+              <td></td>
+              <td><code>%artist% &#8211; %title%</code></td>
+            </tr>
+            <tr>
+              <td>cd-track</td>
+              <td>Rename to</td>
+              <td></td>
+              <td><code>cd$num(%discnumber%,2)tr$num(%tracknumber%,2)</code></td>
+            </tr>
+            <tr>
+              <td>track</td>
+              <td>Rename to</td>
+              <td></td>
+              <td><code>tr$num(%tracknumber%,2)</code></td>
+            </tr>
+            <tr>
+              <td>Ljudbok, enkel CD</td>
+              <td>Rename to</td>
+              <td><code>\\kimbostation\music\Sources\MP3\</code></td>
+              <td><code>%artist% &#8211; %album%\%disc%.%tracknumber% %title%</code></td>
+            </tr>
+            <tr>
+              <td>Ljudbok, multiCD</td>
+              <td>Rename to</td>
+              <td><code>C:\Users\Joakim Thulin\Music\Ljudböcker, klara</code></td>
+              <td><code>%artist% &#8211; %album%\cd$num(%discnumber%,2)tr$num(%tracknumber%,2)</code></td>
+            </tr>
+            <tr>
+              <td>Med nummer</td>
+              <td>Rename to</td>
+              <td><code>C:\Joakim\_Rips</code></td>
+              <td><code>%artist% &#8211; %album%\%tracknumber% %title%</code></td>
+            </tr>
+            <tr>
+              <td>Utan nummer</td>
+              <td>Rename to</td>
+              <td><code>C:\Joakim\_Rips</code></td>
+              <td><code>%artist% &#8211; %album%\%title%</code></td>
+            </tr>
+            <tr>
+              <td>VAX</td>
+              <td>Rename to</td>
+              <td><code>C:\Joakim\_Rips</code></td>
+              <td><code>VAX &#8211; %album%\%tracknumber% %title%</code></td>
+            </tr>
+            <tr>
+              <td>VortexBoxFLAC</td>
+              <td>Rename to</td>
+              <td><code>\\vortexbox\files\music\flac\</code></td>
+              <td><code>$replace(%artist% &#8211; %album%\%tracknumber%_%title%, ,_)</code></td>
+            </tr>
+            <tr>
+              <td>VortexBoxFLACMultiCD</td>
+              <td>Rename to</td>
+              <td><code>\\vortexbox\files\music\flac\</code></td>
+              <td><code>$replace(%artist% &#8211; %album%\%disc%.%tracknumber%_%title%, ,_)</code></td>
+            </tr>
+            <tr>
+              <td>VortexBoxFLACMultiCD-VA</td>
+              <td>Rename to</td>
+              <td><code>\\vortexbox\files\music\flac\</code></td>
+              <td><code>$replace(VA &#8211; %album%\%disc%.%tracknumber%_%artist%_-_%title%, ,_)</code></td>
+            </tr>
+            <tr>
+              <td>artist &#8211; title</td>
+              <td>Renaming</td>
+              <td></td>
+              <td><code>%artist% &#8211; %title%</code></td>
+            </tr>
+            <tr>
+              <td>cd-track</td>
+              <td>Renaming</td>
+              <td></td>
+              <td><code>cd$num(%discnumber%,2)tr$num(%tracknumber%,2)</code></td>
+            </tr>
+            <tr>
+              <td>nr. artist &#8211; title</td>
+              <td>Renaming</td>
+              <td></td>
+              <td><code>$num(%tracknumber%,2). %artist% &#8211; %title%</code></td>
+            </tr>
+            <tr>
+              <td>track</td>
+              <td>Renaming</td>
+              <td></td>
+              <td><code>tr$num(%tracknumber%,2)</code></td>
+            </tr>
+            <tr>
+              <td>flac, enkelCD</td>
+              <td>Converter setup</td>
+              <td></td>
+              <td><code>%artist% &#8211; %album%/%tracknumber% &#8211; %title%</code></td>
+            </tr>
+            <tr>
+              <td>flac, enkelCD-VA</td>
+              <td>Converter setup</td>
+              <td></td>
+              <td><code>VA &#8211; %album%/%tracknumber%. %artist% &#8211; %title%</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <footer class="recipe-footer">
+        <p>Senast uppdaterad 2016-07-07</p>
+      </footer>
+    </article>
+  </main>
+
+</body>
+</html>
