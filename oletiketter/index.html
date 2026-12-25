@@ -1,0 +1,507 @@
+﻿<!DOCTYPE html>
+<html lang="sv" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="msapplication-config" content="../browserconfig.xml" />
+    <title>Öletiketter</title>
+    <link rel="icon" type="image/svg+xml" href="../icons/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../icons/android-chrome-192x192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="../icons/android-chrome-512x512.png" />
+
+    <!-- Moderna typsnitt från Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #141210;
+            --surface-color: #1f1c18;
+            --text-color: #e6dfd3;
+            --text-muted: #a39a8c;
+            --accent-color: #d99b26; /* Bärnsten/malt */
+            --accent-hover: #f0b543;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.65;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header & Introduktion */
+        header {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 3.5rem auto;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #302b24;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2.5rem, 5vw, 3.8rem);
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 1.2rem;
+        }
+
+        header a {
+            color: var(--accent-color);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--accent-color);
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        header a:hover {
+            color: var(--accent-hover);
+            border-bottom-style: solid;
+        }
+
+        /* Galleri-grid */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 170px;
+            object-fit: contain;
+            background-color: var(--surface-color);
+            padding: 6px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 1px solid #2c2720;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+
+        .gallery img:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+            border-color: var(--accent-color);
+        }
+
+        /* Lightbox / Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(12, 10, 8, 0.94);
+            backdrop-filter: blur(6px);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 1rem;
+            user-select: none;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 85vw;
+            max-height: 78vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal img {
+            max-width: 100%;
+            max-height: 78vh;
+            border-radius: 4px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
+            border: 1px solid #3a332a;
+        }
+
+        .modal-caption {
+            margin-top: 1.25rem;
+            text-align: center;
+            color: var(--text-color);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .modal-counter {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Navigeringsknappar i modal */
+        .modal-btn {
+            position: fixed;
+            background: rgba(31, 28, 24, 0.75);
+            color: var(--text-color);
+            border: 1px solid #3d362d;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.6rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .modal-btn:hover {
+            background: var(--accent-color);
+            color: #141210;
+            border-color: var(--accent-color);
+        }
+
+        .modal-close {
+            top: 20px;
+            right: 25px;
+            font-size: 1.8rem;
+        }
+
+        .modal-prev {
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+        }
+
+        .modal-next {
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+        }
+
+        /* Anpassning för mindre skärmar */
+        @media (max-width: 600px) {
+            body {
+                padding: 1.2rem 1rem;
+            }
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 0.85rem;
+            }
+            .gallery img {
+                height: 130px;
+            }
+            .modal-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            .modal-prev { left: 10px; }
+            .modal-next { right: 10px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Öletiketter</h1>
+            <p>De första stapplande försöken var två tioliters extraktbryggningar på köksspisen under hösten 2015, dessa följdes upp av en kursbryggning hos <a href="https://shbf.se/produkt-kategori/kurser/" target="_blank">SHBF</a> efter nyår 2016. I februari 2016 startade en mer regelrätt bryggning med tjugoliters <a href="https://shop.speidels-braumeister.de/en/20-litre-braumeister" target="_blank">Braumeister</a>. Då all paketering skett på flaska under 2016 uppstod ett behov att etikettera buteljerna för att kunna skilja bryggningarna åt.</p>
+            <p>Från och med 2017 sker all paketering på <a href="https://en.wikipedia.org/wiki/Cornelius_keg" target="_blank">Corneliusfat</a>, men buteljering kommer fortsätta ske och då från faten via mottrycksfyllare eller undantagsvis <a href="https://morebeer.com/products/blichmann-beerguntrade-v2" target="_blank">Beergun</a>, så etiketterna fortsätter vara viktiga.</p>
+            <p>Nedan följer ett galleri med alla etiketter som klistrats på flaska i brygghuset. Etiketterna visas i kronologisk ordning med den senaste etiketten överst.</p>
+        </header>
+
+        <div class="gallery" id="gallery">
+            <img src="bilder/214_getingen.png" />
+            <img src="bilder/213_esb.png" />
+            <img src="bilder/212_skyttorpet.png" />
+            <img src="bilder/211_mosshålet.png" />
+            <img src="bilder/210_rotbier.png" />
+            <img src="bilder/209_suringen.png" />
+            <img src="bilder/207_alien.png" />
+            <img src="bilder/205_dortmunder.png" />
+            <img src="bilder/192_kölsch.png" />
+            <img src="bilder/191_irländsk_stout.png" />
+            <img src="bilder/190_golden_g.png" />
+            <img src="bilder/189_yhlan.png" />
+            <img src="bilder/188_wienerlager.png" />
+            <img src="bilder/186_starkbocken.png" />
+            <img src="bilder/185_helles.png" />
+            <img src="bilder/184_helles.png" />
+            <img src="bilder/173_yhlan.png" />
+            <img src="bilder/172_starkbocken.png" />
+            <img src="bilder/171_sotterhavet.png" />
+            <img src="bilder/170_esb.png" />
+            <img src="bilder/169_alien.png" />
+            <img src="bilder/168_suringen.png" />
+            <img src="bilder/157_sotter_tour.png" />
+            <img src="bilder/157_skyttorpet.png" />
+            <img src="bilder/154_esb.png" />
+            <img src="bilder/152_suringen.png" />
+            <img src="bilder/144_golden_g.png" />
+            <img src="bilder/142_golden_g.png" />
+            <img src="bilder/140_mosshålet.png" />
+            <img src="bilder/139_golden.png" />
+            <img src="bilder/138_suringen.png" />
+            <img src="bilder/137_suringen.png" />
+            <img src="bilder/136_skyttorpet_ipa.png" />
+            <img src="bilder/135_bitter.png" />
+            <img src="bilder/134_skyttorpet.png" />
+            <img src="bilder/133_mosshålet.png" />
+            <img src="bilder/128_bitter.png" />
+            <img src="bilder/127_apa.png" />
+            <img src="bilder/126_vienna.png" />
+            <img src="bilder/125_saison.png" />
+            <img src="bilder/124_wit_fc.png" />
+            <img src="bilder/124_wit.png" />
+            <img src="bilder/123_golden.png" />
+            <img src="bilder/122_apa.png" />
+            <img src="bilder/121_mosshålet.png" />
+            <img src="bilder/120_sotterhavet.png" />
+            <img src="bilder/119_näsudden.png" />
+            <img src="bilder/118_alien.png" />
+            <img src="bilder/116_vete.png" />
+            <img src="bilder/114_bitter.png" />
+            <img src="bilder/113_näsudden.png" />
+            <img src="bilder/112_vete.png" />
+            <img src="bilder/111_bitter.png" />
+            <img src="bilder/110_suring.png" />
+            <img src="bilder/109_dipa.png" />
+            <img src="bilder/108_harholmen.png" />
+            <img src="bilder/107_harholmen.png" />
+            <img src="bilder/106_harholmen.png" />
+            <img src="bilder/105_vete.png" />
+            <img src="bilder/104_bitter.png" />
+            <img src="bilder/103_tallkotten.png" />
+            <img src="bilder/102_ne_alien.png" />
+            <img src="bilder/101_wiener_blut.png" />
+            <img src="bilder/100_dipa.png" />
+            <img src="bilder/099_burvik_mork.png" />
+            <img src="bilder/098_ne_alien.png" />
+            <img src="bilder/097_bitter.png" />
+            <img src="bilder/096_burvik_ljus.png" />
+            <img src="bilder/095_tallkotten.png" />
+            <img src="bilder/094_hd_weizen.png" />
+            <img src="bilder/093_lagerhaveri.png" />
+            <img src="bilder/092_tallbarret.png" />
+            <img src="bilder/091_burvik_mork.png" />
+            <img src="bilder/090_saison.png" />
+            <img src="bilder/089_blonde.png" />
+            <img src="bilder/088_bitter.png" />
+            <img src="bilder/087_tallbarret.png" />
+            <img src="bilder/086_burvik_ljus.png" />
+            <img src="bilder/085_fka_ipa.png" />
+            <img src="bilder/084_bitter.png" />
+            <img src="bilder/083_fka_ipa.png" />
+            <img src="bilder/082_hd_weizen.png" />
+            <img src="bilder/081_blonde.png" />
+            <img src="bilder/080_dank_you_dumpad.png" />
+            <img src="bilder/079_ipa.png" />
+            <img src="bilder/078_hells_bells_dumpad.png" />
+            <img src="bilder/077_ne_alien_dumpad.png" />
+            <img src="bilder/076_bitter.png" />
+            <img src="bilder/075_bw.png" />
+            <img src="bilder/074_ipa.png" />
+            <img src="bilder/073_hells_bells.png" />
+            <img src="bilder/072_saison.png" />
+            <img src="bilder/071_pale_ale.png" />
+            <img src="bilder/070_hells_bells.png" />
+            <img src="bilder/069_am_hefe.png" />
+            <img src="bilder/063_dank_you.png" />
+            <img src="bilder/061_weizguy.png" />
+            <img src="bilder/058_dank_you.png" />
+            <img src="bilder/057_red_rye.png" />
+            <img src="bilder/056_robert50_dunkel.png" />
+            <img src="bilder/056_mona_franken.png" />
+            <img src="bilder/056_ffk_dunkel.png" />
+            <img src="bilder/055_rb_pale_2018.png" />
+            <img src="bilder/054_sur_saison.png" />
+            <img src="bilder/054_robert50_sour_saison.png" />
+            <img src="bilder/054_melon_saison.png" />
+            <img src="bilder/053_blue.png" />
+            <img src="bilder/052_oud_bruin.png" />
+            <img src="bilder/051_rb_berliner_2018.png" />
+            <img src="bilder/051_bw_sigsour.png" />
+            <img src="bilder/050_caveman.png" />
+            <img src="bilder/049_lemonade.png" />
+            <img src="bilder/048_prb8.png" />
+            <img src="bilder/047_hell_yeah.png" />
+            <img src="bilder/046_dubbelskotte.png" />
+            <img src="bilder/045_mild.png" />
+            <img src="bilder/044_weizguy.png" />
+            <img src="bilder/043_nelsonfarm.png" />
+            <img src="bilder/042_vinterbock.png" />
+            <img src="bilder/041_bw.png" />
+            <img src="bilder/040_wall_ipa.png" />
+            <img src="bilder/039_geburtstagsparty.png" />
+            <img src="bilder/038_hefe17.png" />
+            <img src="bilder/037_boheme17.png" />
+            <img src="bilder/036_funky_citrus.png" />
+            <img src="bilder/035_voodoo_pony.png" />
+            <img src="bilder/034_rb_saison.png" />
+            <img src="bilder/033_rb_pils.png" />
+            <img src="bilder/032_rb_export.png" />
+            <img src="bilder/031_himmelreich.png" />
+            <img src="bilder/030_julius.png" />
+            <img src="bilder/029_grunion.png" />
+            <img src="bilder/028_mandarinen.png" />
+            <img src="bilder/027_mosaic.png" />
+            <img src="bilder/026_irish_red_17.png" />
+            <img src="bilder/025_tasty_dortmunder.png" />
+            <img src="bilder/024_dead_pony.png" />
+            <img src="bilder/023_wiener_blut.png" />
+            <img src="bilder/022_ne_alien.png" />
+            <img src="bilder/021_ottolager.png" />
+            <img src="bilder/020_burton_ipa.png" />
+            <img src="bilder/019_nov_pils.png" />
+            <img src="bilder/018_vienna.png" />
+            <img src="bilder/017_julen_2016.png" />
+            <img src="bilder/016_216g.png" />
+            <img src="bilder/015_mandarina.png" />
+            <img src="bilder/014_helles_2.png" />
+            <img src="bilder/013_dortmunder.png" />
+            <img src="bilder/012_inte_bitter.png" />
+            <img src="bilder/011_irish_red.png" />
+            <img src="bilder/011_algens_gk.png" />
+            <img src="bilder/010_kolsch.png" />
+            <img src="bilder/009_algens_gk.png" />
+            <img src="bilder/008_equinox_ipa.png" />
+            <img src="bilder/007_cali_common.png" />
+            <img src="bilder/006_london_pride.png" />
+            <img src="bilder/005_bohemen.png" />
+            <img src="bilder/004_cascaded_apa.png" />
+            <img src="bilder/003_bavaria.png" />
+            <img src="bilder/002_drown_in_brown.png" />
+            <img src="bilder/001_inte_pa_en_lordag.png" />
+            <img src="bilder/000c_nyarsloftet.png" />
+            <img src="bilder/000b_novembersnyting.png" />
+            <img src="bilder/000a_olbolagets_german_pils.png" />
+            <img src="bilder/c001_fruns_cider.png" />
+            <img src="bilder/c002_melon_apple_cider.png" />
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="modal" id="modal">
+        <button class="modal-btn modal-close" id="closeBtn" title="Stäng (Esc)">&times;</button>
+        <button class="modal-btn modal-prev" id="prevBtn" title="Föregående (Vänsterpil)">&#10094;</button>
+        <button class="modal-btn modal-next" id="nextBtn" title="Nästa (Högerpil)">&#10095;</button>
+        
+        <div class="modal-content">
+            <img id="modalImg" src="" alt="Öletikett" />
+        </div>
+        <div class="modal-caption" id="modalCaption"></div>
+        <div class="modal-counter" id="modalCounter"></div>
+    </div>
+
+    <script>
+        const galleryImages = Array.from(document.querySelectorAll('.gallery img'));
+        const modal = document.getElementById('modal');
+        const modalImg = document.getElementById('modalImg');
+        const modalCaption = document.getElementById('modalCaption');
+        const modalCounter = document.getElementById('modalCounter');
+        const closeBtn = document.getElementById('closeBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        let currentIndex = 0;
+
+        // Snyggar till filnamnet till en läsbar rubrik (t.ex. "213_esb.png" -> "#213 – ESB")
+        function formatLabelName(src) {
+            const filename = decodeURIComponent(src.split('/').pop().replace(/\.[^/.]+$/, ""));
+            const parts = filename.split('_');
+            if (parts.length > 1) {
+                const number = parts.shift();
+                const name = parts.join(' ').replace(/\b\w/g, c => c.toUpperCase());
+                return `#${number} – ${name}`;
+            }
+            return filename;
+        }
+
+        // Lägger till lazy loading och klickhändelser på alla bilder
+        galleryImages.forEach((img, index) => {
+            img.setAttribute('loading', 'lazy');
+            img.setAttribute('alt', formatLabelName(img.getAttribute('src')));
+            img.addEventListener('click', () => openModal(index));
+        });
+
+        function openModal(index) {
+            currentIndex = index;
+            updateModal();
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Förhindra scroll i bakgrunden
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updateModal() {
+            const img = galleryImages[currentIndex];
+            const src = img.getAttribute('src');
+            modalImg.src = src;
+            modalCaption.textContent = formatLabelName(src);
+            modalCounter.textContent = `${currentIndex + 1} av ${galleryImages.length}`;
+        }
+
+        function showNext(e) {
+            if (e) e.stopPropagation();
+            currentIndex = (currentIndex + 1) % galleryImages.length;
+            updateModal();
+        }
+
+        function showPrev(e) {
+            if (e) e.stopPropagation();
+            currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+            updateModal();
+        }
+
+        // Knapphändelser
+        closeBtn.addEventListener('click', closeModal);
+        nextBtn.addEventListener('click', showNext);
+        prevBtn.addEventListener('click', showPrev);
+
+        // Stäng om man klickar på den mörka bakgrunden utanför bilden
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Tangentbordsnavigering
+        document.addEventListener('keydown', (e) => {
+            if (!modal.classList.contains('active')) return;
+            if (e.key === 'ArrowRight') showNext();
+            if (e.key === 'ArrowLeft') showPrev();
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
